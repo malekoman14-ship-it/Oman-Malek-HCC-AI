@@ -1,150 +1,87 @@
-# Module 4 – Traditional Neural Networks: Chihuahua or Muffin
+# Module 4 – Traditional Neural Networks
 
-**Student Name:** Oman Malek  
-**Course:** ITAI 1378 – Computer Vision and AI  
+**Student Name:** Oman Malek
+**Course:** ITAI 1378 – Computer Vision and AI
 **Module:** 04
 
 ## Overview
 
-This module focuses on the fundamentals of neural networks and their applications in computer vision. The main objective is to build, train, and evaluate a traditional neural network that can distinguish between images of Chihuahuas and muffins.
-
-This project demonstrates how neural networks learn from image data, recognize visual patterns, and perform binary image classification.
+This module focuses on traditional neural networks
+and their applications in computer vision. The objective
+is to build, train, and evaluate a neural network that
+classifies images of Chihuahuas and muffins using PyTorch.
 
 ## Learning Objectives
 
-- Understand the fundamental architecture of neural networks.
-- Learn how to build neural networks using PyTorch.
-- Understand image preprocessing and normalization.
-- Learn how to convert images into tensors.
+- Understand traditional neural network architecture.
+- Learn image preprocessing and normalization.
 - Understand forward propagation and backpropagation.
 - Explore loss functions and optimization algorithms.
-- Evaluate model performance using training and validation accuracy.
-- Understand the importance of hyperparameter tuning.
+- Train and evaluate an image classification model.
 
-## Lab 04 – Chihuahua or Muffin Classification
+## Lab 04 – Chihuahua or Muffin
 
-In this lab, I built a traditional neural network using PyTorch to classify images into two categories:
+In this lab, I developed a traditional neural network
+called MySkynet to classify images into two categories:
+Chihuahua and Muffin.
 
-- Chihuahua
-- Muffin
+The model learns visual patterns from image pixel values
+and uses them to generate classification predictions.
 
-The main challenge of this project is that Chihuahuas and muffins can have similar visual characteristics, making classification difficult.
-
-## Dataset Information
-
-The dataset was obtained from the Chihuahua vs. Muffin workshop repository.
+## Dataset and Model Configuration
 
 | Parameter | Details |
 |---|---|
 | Total Images | 150 |
 | Training Images | 120 |
 | Validation Images | 30 |
-| Number of Classes | 2 |
-| Image Dimensions | 224 × 224 |
-| Color Channels | RGB |
-| Training Split | 80% |
-| Validation Split | 20% |
-
-**Dataset Source:**  
-[Chihuahua vs. Muffin Workshop](https://github.com/patitimoner/workshop-chihuahua-vs-muffin)
-
-## Data Preprocessing
-
-Before training the neural network, the images were processed using the following techniques:
-
-- Resizing images to 224 × 224 pixels.
-- Converting images into PyTorch tensors.
-- Normalizing RGB pixel values.
-- Separating training and validation datasets.
-- Loading images in batches using PyTorch DataLoader.
-- Shuffling training data to improve the learning process.
-
-## Neural Network Architecture
-
-The project uses a traditional neural network called **MySkynet**, implemented using the PyTorch framework.
-
-The neural network processes image pixel values and generates predictions for two output classes.
-
-### Model Workflow
-
-1. Input image
-2. Image preprocessing
-3. Conversion into tensors
-4. Neural network processing
-5. Classification prediction
-6. Loss calculation
-7. Backpropagation
-8. Weight updates
-
-## Model Configuration
-
-| Parameter | Configuration |
-|---|---|
+| Image Size | 224 × 224 |
+| Classes | 2 |
 | Model | MySkynet |
-| Framework | PyTorch |
-| Input Size | 224 × 224 × 3 |
-| Output Classes | 2 |
 | Batch Size | 32 |
+| Epochs | 3 |
 | Learning Rate | 0.1 |
-| Number of Epochs | 3 |
-| Optimizer | Stochastic Gradient Descent (SGD) |
+| Optimizer | SGD |
 | Loss Function | CrossEntropyLoss |
-| Processing Device | GPU or CPU |
 
-## Model Training and Results
+## Model Training Results
 
-The neural network was trained for three epochs. Training and validation performance were monitored after each epoch.
+| Epoch | Training Accuracy | Validation Accuracy |
+|---|---:|---:|
+| 1 | 61.67% | 80.00% |
+| 2 | 77.50% | 83.33% |
+| 3 | 86.67% | 86.67% |
 
-| Epoch | Training Loss | Training Accuracy | Validation Loss | Validation Accuracy |
-|---|---:|---:|---:|---:|
-| 1 | 0.6803 | 61.67% | 0.6478 | 80.00% |
-| 2 | 0.6258 | 77.50% | 0.6088 | 83.33% |
-| 3 | 0.5676 | 86.67% | 0.5447 | 86.67% |
+## Final Results
 
-### Final Results
-
-- **Training Accuracy:** 86.67%
-- **Validation Accuracy:** 86.67%
-- **Training Loss:** 0.5676
-- **Validation Loss:** 0.5447
-- **Correct Validation Predictions:** 26 out of 30
-- **Incorrect Validation Predictions:** 4 out of 30
+| Metric | Result |
+|---|---:|
+| Training Accuracy | 86.67% |
+| Validation Accuracy | 86.67% |
+| Training Loss | 0.5676 |
+| Validation Loss | 0.5447 |
+| Correct Predictions | 26/30 |
+| Incorrect Predictions | 4/30 |
 
 ## Performance Analysis
 
-The results demonstrate that the neural network improved its performance with each training epoch.
+The model improved its accuracy with each training epoch.
+Both training and validation losses decreased, indicating
+that the neural network was learning useful patterns.
 
-Training accuracy increased from 61.67% to 86.67%, while validation accuracy increased from 80% to 86.67%.
-
-Both training and validation loss decreased throughout the training process, indicating that the model was learning useful patterns from the dataset.
-
-The final training and validation accuracies were equal, showing no obvious accuracy gap in this particular run. However, additional testing with a larger dataset would be necessary to evaluate generalization more reliably.
+Additional testing with a larger dataset would help
+evaluate the model's generalization.
 
 ## Key Concepts
 
-### Forward Propagation
-
-Forward propagation is the process of passing input data through the neural network to generate predictions.
-
-### Backpropagation
-
-Backpropagation calculates gradients based on prediction errors so that the optimizer can update the model's weights.
-
-### Loss Function
-
-CrossEntropyLoss measures the difference between the model's predictions and the actual class labels.
-
-### Optimizer
-
-Stochastic Gradient Descent (SGD) updates the neural network's weights to reduce prediction errors.
-
-### Epochs
-
-An epoch represents one complete pass through the training dataset.
-
-### Learning Rate
-
-The learning rate controls how much the model's weights are adjusted during training.
+- Image preprocessing
+- Tensors and DataLoaders
+- Forward propagation
+- Backpropagation
+- Loss functions
+- Gradient descent
+- Learning rate and epochs
+- Binary image classification
 
 ## Tools and Technologies
 
@@ -155,42 +92,44 @@ The learning rate controls how much the model's weights are adjusted during trai
 - Torchvision
 - Matplotlib
 - Pillow (PIL)
-- Tqdm
-- GitHub
-
-## Real-World Applications
-
-- Image classification
-- Animal recognition
-- Food recognition
-- Medical image analysis
-- Automated product inspection
-- Robotics
-- Computer vision-based automation
 
 ## How to Run
 
-1. Download the Lab 04 Jupyter Notebook.
-2. Open the notebook in Google Colab or Jupyter Notebook.
-3. Clone the Chihuahua vs. Muffin workshop repository using the provided code.
-4. Import the required Python libraries.
-5. Load and preprocess the image dataset.
-6. Initialize the neural network.
-7. Configure the loss function and optimizer.
-8. Train the model.
-9. Evaluate the validation accuracy and visualize predictions.
+1. Open the notebook in Google Colab.
+2. Download the dataset using the provided code.
+3. Run all code cells in sequential order.
+4. Train the neural network.
+5. Evaluate the accuracy and visualize predictions.
 
 ## Module Files
 
-| File | Description |
-|---|---|
-| L04_Oman_Malek_ITAI_1378(1).ipynb | Neural network implementation, training, evaluation, and visualization |
-| README.md | Module documentation |
+- L04_Oman_Malek_ITAI_1378(1).ipynb
+- README.md
 
 ## What I Learned
 
-Through this module, I learned how traditional neural networks process images and perform classification tasks.
+I learned how traditional neural networks process images
+and perform classification tasks. I gained practical
+experience with PyTorch, image preprocessing, model
+training, loss functions, and optimization algorithms.
 
-I gained practical experience with PyTorch, image preprocessing, tensors, data loaders, loss functions, and optimization algorithms.
+I also learned how forward propagation and backpropagation
+work together to improve model predictions.
 
-I also learned how forward propagation and backpropagation work
+## Future Improvements
+
+- Increase the number of training epochs.
+- Experiment with different learning rates.
+- Compare SGD and Adam optimizers.
+- Modify the neural network architecture.
+- Use a larger dataset.
+- Compare traditional neural networks with CNNs.
+
+## Conclusion
+
+Module 4 provided practical experience in building and
+training traditional neural networks. The model achieved
+a validation accuracy of 86.67% after three epochs.
+
+This module provides a foundation for understanding
+Convolutional Neural Networks and deep learning.
