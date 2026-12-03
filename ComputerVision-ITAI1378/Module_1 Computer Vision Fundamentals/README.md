@@ -77,8 +77,3 @@ Additionally, I developed an understanding of the benefits and challenges of com
 ## Conclusion
 
 Module 1 provided a foundation for understanding computer vision and its practical applications. The knowledge gained in this module will help me understand more advanced computer vision techniques and develop AI-based projects in future modules.
-
-## Author
-
-**Oman Malek**  
-ITAI 1378 – Computer Vision and AI
