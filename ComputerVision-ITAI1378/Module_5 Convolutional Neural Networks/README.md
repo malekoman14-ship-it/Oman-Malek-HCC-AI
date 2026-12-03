@@ -1,158 +1,128 @@
-# Module 5 – Convolutional Neural Networks (CNN): Chihuahua or Muffin
+# Module 5 – Convolutional Neural Networks (CNN)
 
-**Student Name:** Oman Malek  
-**Course:** ITAI 1378 – Computer Vision and AI  
+**Student Name:** Oman Malek
+**Course:** ITAI 1378 – Computer Vision and AI
 **Module:** 05
 
 ## Overview
 
-This module focuses on Convolutional Neural Networks (CNNs) and their applications in computer vision. The main objective is to build, train, and evaluate a CNN that can distinguish between images of Chihuahuas and muffins.
-
-This module also explores how CNNs improve image classification by automatically extracting spatial features such as edges, textures, shapes, and patterns.
+This module focuses on Convolutional Neural Networks (CNNs)
+for image classification. The objective is to build, train,
+and evaluate a CNN that distinguishes between Chihuahua
+and muffin images using PyTorch.
 
 ## Learning Objectives
 
-- Understand the architecture and functionality of CNNs.
-- Learn how convolutional and pooling layers work.
-- Implement a CNN using PyTorch.
+- Understand CNN architecture and convolutional layers.
 - Apply image preprocessing and data augmentation.
-- Understand activation functions and dropout.
-- Train and evaluate a deep learning model.
-- Experiment with epochs, learning rates, and model architecture.
-- Compare CNN performance with traditional neural networks.
+- Train and evaluate an image classification model.
+- Experiment with epochs, learning rates, and layers.
+- Compare CNNs with traditional neural networks.
 
-## Lab 05 – Chihuahua or Muffin Classification
+## Lab 05 – Chihuahua or Muffin
 
-In this lab, I developed a Convolutional Neural Network to classify images into two categories:
+The CNN automatically extracts visual features such as
+edges, textures, shapes, and patterns to classify images
+into two categories: Chihuahua and Muffin.
 
-- Chihuahua
-- Muffin
-
-Unlike the traditional neural network developed in Module 4, this CNN uses convolutional layers to extract meaningful visual features while preserving the spatial relationships between pixels.
-
-## Dataset Information
+## Dataset and Model Configuration
 
 | Parameter | Details |
 |---|---|
 | Total Images | 150 |
 | Training Images | 120 |
 | Validation Images | 30 |
-| Number of Classes | 2 |
-| Image Dimensions | 224 × 224 |
-| Color Channels | RGB |
-| Training Split | 80% |
-| Validation Split | 20% |
-
-## Data Preprocessing and Augmentation
-
-The following techniques were applied to prepare the images for training:
-
-- Resizing images to 224 × 224 pixels.
-- Random horizontal flipping of training images.
-- Random rotation of up to 10 degrees.
-- Converting images into PyTorch tensors.
-- Normalizing images using ImageNet mean and standard deviation.
-- Loading images in batches using PyTorch DataLoader.
-- Shuffling training images.
-
-Data augmentation helps increase the variety of training images and can improve the model's ability to generalize.
-
-## CNN Architecture
-
-The model is named **ChihuahuaMuffinCNN** and consists of three convolutional blocks followed by fully connected layers.
-
-| Layer | Configuration |
-|---|---|
-| Input | 224 × 224 × 3 |
-| Convolutional Layer 1 | 32 filters |
-| Activation | ReLU |
-| Max Pooling | 2 × 2 |
-| Convolutional Layer 2 | 64 filters |
-| Activation | ReLU |
-| Max Pooling | 2 × 2 |
-| Convolutional Layer 3 | 128 filters |
-| Activation | ReLU |
-| Max Pooling | 2 × 2 |
-| Flatten | 100,352 features |
-| Fully Connected Layer | 512 neurons |
-| Dropout | 50% |
-| Output Layer | 2 classes |
-
-**Total Trainable Parameters:** 51,475,010
-
-## Model Configuration
-
-| Parameter | Configuration |
-|---|---|
-| Framework | PyTorch |
-| Model | ChihuahuaMuffinCNN |
+| Image Size | 224 × 224 |
+| Classes | 2 |
+| Convolutional Layers | 3 |
 | Batch Size | 32 |
-| Learning Rate | 0.001 |
 | Epochs | 10 |
+| Learning Rate | 0.001 |
 | Optimizer | Adam |
 | Loss Function | CrossEntropyLoss |
-| Activation Function | ReLU |
-| Dropout Rate | 0.5 |
+| Dropout | 0.5 |
 
-## Model Training and Results
+## Model Results
 
-The CNN was trained for 10 epochs, and its training and validation performance were recorded.
-
-| Epoch | Training Loss | Training Accuracy | Validation Loss | Validation Accuracy |
-|---|---:|---:|---:|---:|
-| 1 | 3.7373 | 47.50% | 0.5903 | 73.33% |
-| 2 | 0.6834 | 55.83% | 0.5558 | 66.67% |
-| 3 | 0.5289 | 72.50% | 0.5156 | 70.00% |
-| 4 | 0.4378 | 80.83% | 0.2820 | 93.33% |
-| 5 | 0.3304 | 89.17% | 0.2721 | 86.67% |
-| 6 | 0.2866 | 88.33% | 0.2340 | 93.33% |
-| 7 | 0.2366 | 90.83% | 0.1924 | 93.33% |
-| 8 | 0.2010 | 92.50% | 0.1248 | 100% |
-| 9 | 0.1469 | 95.00% | 0.0905 | 100% |
-| 10 | 0.0933 | 97.50% | 0.1496 | 93.33% |
-
-### Final Results
-
-- **Final Training Accuracy:** 97.50%
-- **Final Validation Accuracy:** 93.33%
-- **Highest Validation Accuracy:** 100%
-- **Final Training Loss:** 0.0933
-- **Final Validation Loss:** 0.1496
-- **Correct Validation Predictions:** 28 out of 30
-- **Incorrect Validation Predictions:** 2 out of 30
-
-## Personal Experiments and Analysis
-
-### Experiment 1 – Changing the Number of Epochs
-
-I experimented with different numbers of training epochs to understand their impact on model performance.
-
-| Number of Epochs | Final Validation Accuracy |
+| Metric | Result |
 |---|---:|
-| 5 | 86.67% |
-| 10 | 96.67% |
-| 15 | 96.67% |
+| Final Training Accuracy | 97.50% |
+| Final Validation Accuracy | 93.33% |
+| Best Validation Accuracy | 100% |
+| Training Loss | 0.0933 |
+| Validation Loss | 0.1496 |
+| Correct Predictions | 28/30 |
 
-**Observation:** Increasing the number of epochs from 5 to 10 improved validation accuracy. However, increasing it to 15 did not provide further improvement in validation accuracy.
+## Personal Experiments
 
-### Experiment 2 – Changing the Learning Rate
-
-I tested different learning rates to understand how they affect the model's learning process.
-
-| Learning Rate | Epochs | Final Validation Accuracy |
-|---|---:|---:|
-| 0.001 | 10 | 96.67% |
-| 0.0001 | 10 | 86.67% |
-
-**Observation:** The learning rate of 0.001 produced better final validation accuracy in this experiment. The lower learning rate also reached 96.67% during earlier epochs, demonstrating the importance of monitoring model performance throughout training.
-
-### Experiment 3 – Changing the CNN Architecture
-
-I compared the original CNN architecture with a smaller CNN containing two convolutional blocks and adaptive pooling.
-
-| Architecture | Final Validation Accuracy |
+| Experiment | Final Validation Accuracy |
 |---|---:|
-| Original CNN – 3 Convolutional Blocks | 96.67% |
-| Smaller CNN – 2 Convolutional Blocks | 76.67% |
+| 5 Epochs | 86.67% |
+| 10 Epochs | 96.67% |
+| 15 Epochs | 96.67% |
+| Learning Rate 0.001 | 96.67% |
+| Learning Rate 0.0001 | 86.67% |
+| 3 Convolutional Blocks | 96.67% |
+| 2 Convolutional Blocks | 76.67% |
 
-**Observation:** The original CNN achieved better final validation accuracy. However, the
+These experiments showed how changing hyperparameters
+and network architecture affects model performance.
+The experiment results represent separate training runs.
+
+## Comparison with Module 4
+
+| Model | Final Validation Accuracy |
+|---|---:|
+| Traditional Neural Network | 86.67% |
+| Convolutional Neural Network | 93.33% |
+
+The CNN achieved higher validation accuracy, although
+the training configurations were also different.
+
+## Tools and Technologies
+
+- Python
+- Google Colab
+- PyTorch
+- Torchvision
+- NumPy
+- Matplotlib
+- Jupyter Notebook
+
+## How to Run
+
+1. Open the notebook in Google Colab.
+2. Enable GPU acceleration if available.
+3. Run all code cells in sequential order.
+4. Train the model and evaluate the results.
+
+## Module Files
+
+- Lab05_CNN_Chihuahua_Muffin.ipynb
+- README.md
+
+## What I Learned
+
+I learned how CNNs extract visual features using
+convolutional and pooling layers. I also gained practical
+experience with data augmentation, dropout, model training,
+and hyperparameter tuning.
+
+The experiments helped me understand that higher training
+accuracy does not always guarantee better performance
+on unseen images.
+
+## Future Improvements
+
+- Use a larger dataset.
+- Implement transfer learning.
+- Apply early stopping.
+- Save the best-performing model.
+- Evaluate using an independent test dataset.
+
+## Conclusion
+
+Module 5 provided practical experience in building and
+evaluating CNNs. The model achieved a final validation
+accuracy of 93.33%, demonstrating the effectiveness of
+CNNs for image classification.
